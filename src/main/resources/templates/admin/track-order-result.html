@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Order Result</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Order Details</h2>
+
+        <!-- Check if order exists -->
+        <div th:if="${order != null}">
+            <div class="card mt-3">
+                <div class="card-header">
+                    <strong>Order #</strong> <span th:text="${order.id}"></span>
+                </div>
+                <div class="card-body">
+                    <p>
+                        <strong>Customer Name:</strong>
+                        <span th:text="${order.orderAddress != null ? order.orderAddress.fullName : 'N/A'}"></span>
+                    </p>
+                    <p>
+                        <strong>Email:</strong>
+                        <span th:text="${order.orderAddress != null ? order.orderAddress.email : 'N/A'}"></span>
+                    </p>
+                    <p>
+                        <strong>Mobile No:</strong>
+                        <span th:text="${order.orderAddress != null ? order.orderAddress.mobileNo : 'N/A'}"></span>
+                    </p>
+                    <p>
+                        <strong>Address:</strong>
+                        <span th:text="${order.orderAddress != null ? order.orderAddress.address + ', ' + order.orderAddress.city + ', ' + order.orderAddress.state + ' - ' + order.orderAddress.pincode : 'N/A'}"></span>
+                    </p>
+                    <p>
+                        <strong>Order Status:</strong>
+                        <span th:text="${order.status}"></span>
+                    </p>
+                    <p>
+                        <strong>Total Amount:</strong> ₹<span th:text="${order.totalAmount}"></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- If order not found -->
+        <div th:if="${order == null}" class="alert alert-warning mt-3">
+            Order not found.
+        </div>
+
+        <a th:href="@{/admin/track-order}" class="btn btn-primary mt-3">Back to Track Order</a>
+    </div>
+
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="ISO-8859-1">
+  <title>All Orders | Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #e8f5e9, #ffffff);
+      font-family: 'Poppins', sans-serif;
+    }
+    .page-header {
+      background: linear-gradient(120deg, #2e7d32, #66bb6a);
+      color: white;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+    .card-sh {
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+    }
+    table thead {
+      background-color: #2e7d32;
+      color: white;
+    }
+    table tbody tr:hover {
+      background-color: #f1f8e9;
+    }
+  </style>
+</head>
+
+<body>
+<section>
+  <div class="container-fluid">
+
+    <div class="page-header">
+      <h3><i class="fa-solid fa-bag-shopping me-2"></i>All Orders</h3>
+      <a href="/admin/"><i class="fa-solid fa-arrow-left me-1"></i>Back to Dashboard</a>
+    </div>
+
+    <!-- Search -->
+    <div class="col-md-5 mx-auto mb-4 search-box">
+      <form action="/admin/search-order" method="get">
+        <div class="input-group">
+          <input type="text" class="form-control" name="orderId" placeholder="Enter Order ID">
+          <button class="btn btn-success"><i class="fa-solid fa-magnifying-glass me-1"></i>Search</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="col-md-12">
+      <div class="table-responsive card-sh">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Delivery Details</th>
+              <th>Date</th>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <!-- ─────────────────────────────── SEARCH MODE ─────────────────────────────── -->
+            <th:block th:if="${srch}">
+              <th:block th:if="${orderDtls != null}">
+                <tr>
+                  <td class="fw-bold text-success">[[${orderDtls.orderId}]]</td>
+
+                  <!-- ⭐ FIXED DELIVERY DETAILS (NULL SAFE) -->
+                  <td>
+                    <strong>Name:</strong>
+                    <span th:text="${orderDtls.orderAddress != null ?
+                      (orderDtls.orderAddress.firstName ?: '') + ' ' + (orderDtls.orderAddress.lastName ?: '') :
+                      'N/A'}"></span><br>
+
+                    <strong>Email:</strong>
+                    <span th:text="${orderDtls.orderAddress != null ?
+                      (orderDtls.orderAddress.email ?: 'N/A') : 'N/A'}"></span><br>
+
+                    <strong>Mobile:</strong>
+                    <span th:text="${orderDtls.orderAddress != null ?
+                      (orderDtls.orderAddress.mobileNo ?: 'N/A') : 'N/A'}"></span><br>
+
+                    <strong>Address:</strong>
+                    <span th:text="${orderDtls.orderAddress != null ?
+                      (orderDtls.orderAddress.address ?: 'N/A') : 'N/A'}"></span>,
+                    <span th:text="${orderDtls.orderAddress != null ?
+                      (orderDtls.orderAddress.city ?: '') : ''}"></span>,
+                    <span th:text="${orderDtls.orderAddress != null ?
+                      (orderDtls.orderAddress.state ?: '') : ''}"></span>
+                    -
+                    <span th:text="${orderDtls.orderAddress != null ?
+                      (orderDtls.orderAddress.pincode ?: 'N/A') : 'N/A'}"></span>
+                  </td>
+
+                  <td>[[${orderDtls.orderDate}]]</td>
+                  <td>[[${orderDtls.product.title}]]</td>
+
+                  <td>
+                    Qty: [[${orderDtls.quantity}]]<br>
+                    Price: ₹ [[${orderDtls.price ?: 0.0}]]<br>
+                    <strong>Total:</strong> ₹ [[${orderDtls.quantity * (orderDtls.price ?: 0.0)}]]
+                  </td>
+
+                  <td>
+                    <span class="badge bg-info text-dark">[[${orderDtls.status}]]</span>
+                  </td>
+
+                  <td>
+                    <form action="/admin/update-order-status" method="post">
+                      <div class="input-group">
+                        <select class="form-select" name="st">
+                          <option>--select--</option>
+                          <option value="1">In Progress</option>
+                          <option value="2">Order Received</option>
+                          <option value="3">Product Packed</option>
+                          <option value="4">Out for Delivery</option>
+                          <option value="5">Delivered</option>
+                          <option value="6">Cancelled</option>
+                        </select>
+                        <input th:value="${orderDtls.id}" name="id" type="hidden">
+                        <button class="btn btn-primary btn-sm"
+                                th:classappend="${orderDtls.status=='Cancelled' || orderDtls.status=='Delivered'} ? 'disabled' : ''">
+                          Update
+                        </button>
+                      </div>
+                    </form>
+                  </td>
+                </tr>
+              </th:block>
+
+              <th:block th:unless="${orderDtls != null}">
+                <tr><td colspan="7" class="text-center text-danger fs-5">[[${errorMsg}]]</td></tr>
+              </th:block>
+            </th:block>
+
+
+            <!-- ─────────────────────────────── NORMAL MODE ─────────────────────────────── -->
+            <th:block th:unless="${srch}">
+              <tr th:each="o:${orders}">
+                <td class="fw-bold text-success">[[${o.orderId}]]</td>
+
+                <!-- ⭐ FIXED DELIVERY DETAILS (NULL SAFE) -->
+                <td>
+                  <strong>Name:</strong>
+                  <span th:text="${o.orderAddress != null ?
+                    (o.orderAddress.firstName ?: '') + ' ' + (o.orderAddress.lastName ?: '') :
+                    'N/A'}"></span><br>
+
+                  <strong>Email:</strong>
+                  <span th:text="${o.orderAddress != null ?
+                    (o.orderAddress.email ?: 'N/A') : 'N/A'}"></span><br>
+
+                  <strong>Mobile:</strong>
+                  <span th:text="${o.orderAddress != null ?
+                    (o.orderAddress.mobileNo ?: 'N/A') : 'N/A'}"></span><br>
+
+                  <strong>Address:</strong>
+                  <span th:text="${o.orderAddress != null ?
+                    (o.orderAddress.address ?: 'N/A') : 'N/A'}"></span>,
+                  <span th:text="${o.orderAddress != null ? (o.orderAddress.city ?: '') : ''}"></span>,
+                  <span th:text="${o.orderAddress != null ? (o.orderAddress.state ?: '') : ''}"></span>
+                  -
+                  <span th:text="${o.orderAddress != null ?
+                    (o.orderAddress.pincode ?: 'N/A') : 'N/A'}"></span>
+                </td>
+
+                <td>[[${o.orderDate}]]</td>
+                <td>[[${o.product.title}]]</td>
+
+                <td>
+                  Qty: [[${o.quantity}]]<br>
+                  Price: ₹ [[${o.price ?: 0.0}]]<br>
+                  <strong>Total:</strong> ₹ [[${o.quantity * (o.price ?: 0.0)}]]
+                </td>
+
+                <td><span class="badge bg-info text-dark">[[${o.status}]]</span></td>
+
+                <td>
+                  <form action="/admin/update-order-status" method="post">
+                    <div class="input-group">
+                      <select class="form-select" name="st">
+                        <option>--select--</option>
+                        <option value="1">In Progress</option>
+                        <option value="2">Order Received</option>
+                        <option value="3">Product Packed</option>
+                        <option value="4">Out for Delivery</option>
+                        <option value="5">Delivered</option>
+                        <option value="6">Cancelled</option>
+                      </select>
+                      <input th:value="${o.id}" name="id" type="hidden">
+                      <button class="btn btn-primary btn-sm"
+                              th:classappend="${o.status=='Cancelled' || o.status=='Delivered'} ? 'disabled' : ''">
+                        Update
+                      </button>
+                    </div>
+                  </form>
+                </td>
+              </tr>
+            </th:block>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+</body>
+</html>

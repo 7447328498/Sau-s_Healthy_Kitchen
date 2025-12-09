@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>My Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .card-sh {
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+            background-color: #fff;
+        }
+
+        h3.fs-3, p.fs-3 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #198754;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #198754;
+            padding: 3px;
+        }
+
+        .table-borderless th {
+            width: 180px;
+            text-align: right;
+            vertical-align: middle;
+            font-weight: 500;
+            color: #198754;
+        }
+
+        .table-borderless td {
+            text-align: left;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(25,135,84,.25);
+            border-color: #198754;
+        }
+
+        .btn-success {
+            background-color: #198754;
+            border-color: #198754;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-success:hover {
+            background-color: #157347;
+            border-color: #157347;
+        }
+
+        .section-divider {
+            border-top: 2px solid #e0e0e0;
+            margin: 40px 0;
+        }
+
+        .alert-message {
+            margin: 10px 0;
+        }
+
+        input[readonly] {
+            background-color: #e9ecef;
+        }
+
+        .text-success {
+            color: #198754 !important;
+        }
+    </style>
+</head>
+<body>
+<section>
+    <div class="container-fluid mt-5 p-4">
+        <div class="row justify-content-center">
+
+            <!-- Profile Card -->
+            <div class="col-md-8 card-sh">
+                <p class="fs-3 text-center">My Profile</p>
+
+                <!-- Success / Error Messages -->
+                <th:block th:if="${session.succMsg}">
+                    <p class="text-success fw-bold text-center alert-message">[[${session.succMsg}]]</p>
+                    <th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+                </th:block>
+                <th:block th:if="${session.errorMsg}">
+                    <p class="text-danger fw-bold text-center alert-message">[[${session.errorMsg}]]</p>
+                    <th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+                </th:block>
+
+                <div class="text-center mb-4">
+                    <img alt="" th:src="@{'../img/profile_img/'+${user.profileImage}}" class="profile-img">
+                </div>
+
+                <div class="col-md-10 offset-md-1">
+                    <form action="/user/update-profile" method="post" enctype="multipart/form-data">
+                        <table class="table table-borderless">
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Name</th>
+                                    <td>:</td>
+                                    <td><input type="text" name="name" class="form-control" th:value="${user.name}"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Mobile Number</th>
+                                    <td>:</td>
+                                    <td><input type="text" name="mobileNumber" class="form-control" th:value="${user.mobileNumber}"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Email</th>
+                                    <td>:</td>
+                                    <td><input type="text" class="form-control" readonly th:value="${user.email}"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Address</th>
+                                    <td>:</td>
+                                    <td><input type="text" name="address" class="form-control" th:value="${user.address}"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">City</th>
+                                    <td>:</td>
+                                    <td><input type="text" name="city" class="form-control" th:value="${user.city}"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">State</th>
+                                    <td>:</td>
+                                    <td><input type="text" name="state" class="form-control" th:value="${user.state}"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Pincode</th>
+                                    <td>:</td>
+                                    <td><input type="text" name="pincode" class="form-control" th:value="${user.pincode}"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Image</th>
+                                    <td>:</td>
+                                    <td><input type="file" name="img" class="form-control"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Role</th>
+                                    <td>:</td>
+                                    <td><input type="text" class="form-control" readonly th:value="${user.role}"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Account Status</th>
+                                    <td>:</td>
+                                    <td>
+                                        <input type="text" class="form-control" readonly th:value="${user.isEnable}">
+                                        <input type="hidden" th:value="${user.id}" name="id">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td class="text-center" colspan="2">
+                                        <button class="btn btn-success col-md-4">Update</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="section-divider"></div>
+
+            <!-- Change Password Card -->
+            <div class="col-md-6 card-sh">
+                <p class="fs-3 text-center mb-4">Change Password</p>
+                <form action="/user/change-password" method="post">
+                    <table class="table table-borderless">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Current Password</th>
+                                <td><input type="password" name="currentPassword" class="form-control"></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">New Password</th>
+                                <td><input type="password" name="newPassword" class="form-control"></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Confirm Password</th>
+                                <td><input type="password" name="confirmPassword" class="form-control"></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="text-center">
+                                    <button class="btn btn-success col-md-6">Update</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+</body>
+</html>

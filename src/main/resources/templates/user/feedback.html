@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+
+<head>
+  <style>
+    /* Center and style container */
+    .rating-group {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Hide default radio */
+    .rating-group input[type="radio"] {
+      display: none;
+    }
+
+    /* Style each label like a square */
+    .rating-group label {
+      width: 35px;
+      height: 35px;
+      border: 2px solid #2e7d32; /* green border */
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #2e7d32;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    /* Hover effect */
+    .rating-group label:hover {
+      background-color: #2e7d32;
+      color: #fff;
+    }
+
+    /* When selected */
+    .rating-group input[type="radio"]:checked + label {
+      background-color: #2e7d32;
+      color: #fff;
+      content: "✔";
+    }
+
+    /* Add tick mark using pseudo-element */
+    .rating-group input[type="radio"]:checked + label::after {
+      content: "✔";
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      position: absolute;
+    }
+
+    /* Section background and button color */
+    section {
+      background: linear-gradient(to bottom right, #f3fff5, #ffffff);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(46, 125, 50, 0.1);
+    }
+
+    h2 {
+      color: #2e7d32 !important;
+    }
+
+    .btn-success {
+      background-color: #2e7d32 !important;
+      border: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-success:hover {
+      background-color: #1b5e20 !important;
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+
+<body>
+<section class="container mt-5 mb-5" style="max-width: 700px;">
+  <h2 class="fw-bold text-center">Share Your Feedback</h2>
+
+  <div th:if="${success}" class="alert alert-success text-center mt-3" th:text="${success}"></div>
+
+  <form th:action="@{/user/feedback}" th:object="${feedback}" method="post" class="mt-4">
+    <!-- Name -->
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Name</label>
+      <input type="text" th:field="*{name}" class="form-control" placeholder="Enter your name" required>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Email</label>
+      <input type="email" th:field="*{email}" class="form-control" placeholder="Enter your email" required>
+    </div>
+
+    <!-- Ratings Section -->
+    <div class="row text-center mb-4">
+      <!-- Hygiene -->
+      <div class="col">
+        <label class="fw-bold mb-2">Hygiene</label>
+        <div class="rating-group">
+          <input type="radio" th:field="*{hygiene}" id="h1" value="1"><label for="h1">1</label>
+          <input type="radio" th:field="*{hygiene}" id="h2" value="2"><label for="h2">2</label>
+          <input type="radio" th:field="*{hygiene}" id="h3" value="3"><label for="h3">3</label>
+          <input type="radio" th:field="*{hygiene}" id="h4" value="4"><label for="h4">4</label>
+          <input type="radio" th:field="*{hygiene}" id="h5" value="5"><label for="h5">5</label>
+        </div>
+      </div>
+
+      <!-- Quality -->
+      <div class="col">
+        <label class="fw-bold mb-2">Quality</label>
+        <div class="rating-group">
+          <input type="radio" th:field="*{quality}" id="q1" value="1"><label for="q1">1</label>
+          <input type="radio" th:field="*{quality}" id="q2" value="2"><label for="q2">2</label>
+          <input type="radio" th:field="*{quality}" id="q3" value="3"><label for="q3">3</label>
+          <input type="radio" th:field="*{quality}" id="q4" value="4"><label for="q4">4</label>
+          <input type="radio" th:field="*{quality}" id="q5" value="5"><label for="q5">5</label>
+        </div>
+      </div>
+
+      <!-- Quantity -->
+      <div class="col">
+        <label class="fw-bold mb-2">Quantity</label>
+        <div class="rating-group">
+          <input type="radio" th:field="*{quantity}" id="qn1" value="1"><label for="qn1">1</label>
+          <input type="radio" th:field="*{quantity}" id="qn2" value="2"><label for="qn2">2</label>
+          <input type="radio" th:field="*{quantity}" id="qn3" value="3"><label for="qn3">3</label>
+          <input type="radio" th:field="*{quantity}" id="qn4" value="4"><label for="qn4">4</label>
+          <input type="radio" th:field="*{quantity}" id="qn5" value="5"><label for="qn5">5</label>
+        </div>
+      </div>
+
+      <!-- Taste -->
+      <div class="col">
+        <label class="fw-bold mb-2">Taste</label>
+        <div class="rating-group">
+          <input type="radio" th:field="*{taste}" id="t1" value="1"><label for="t1">1</label>
+          <input type="radio" th:field="*{taste}" id="t2" value="2"><label for="t2">2</label>
+          <input type="radio" th:field="*{taste}" id="t3" value="3"><label for="t3">3</label>
+          <input type="radio" th:field="*{taste}" id="t4" value="4"><label for="t4">4</label>
+          <input type="radio" th:field="*{taste}" id="t5" value="5"><label for="t5">5</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message -->
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Message</label>
+      <textarea th:field="*{message}" class="form-control" rows="4" placeholder="Your feedback..." required></textarea>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-success w-100">Submit Feedback</button>
+  </form>
+</section>
+</body>
+</html>

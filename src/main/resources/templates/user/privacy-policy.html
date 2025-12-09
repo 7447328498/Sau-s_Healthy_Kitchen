@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+
+<section style="margin-top: 120px;">
+  <style>
+    /* 🌿 Global Styles */
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #f6fff8, #eaffea, #f9fff6);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 🍃 Soft Background Orbs */
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(102, 187, 106, 0.2);
+      z-index: -1;
+      filter: blur(50px);
+      animation: float 6s ease-in-out infinite alternate;
+    }
+
+    body::before { top: 120px; left: -80px; }
+    body::after { bottom: 150px; right: -60px; }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(30px); }
+    }
+
+    /* 🌱 Section Box */
+    section {
+      max-width: 950px;
+      margin: 120px auto 100px auto;
+      padding: 60px 50px;
+      background: linear-gradient(145deg, #ffffff, #f3fff3);
+      border-radius: 25px;
+      border: 1px solid #c8e6c9;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      text-align: justify;
+      transition: all 0.4s ease;
+      animation: fadeIn 1s ease;
+    }
+
+    section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(46, 125, 50, 0.15);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 💚 Heading */
+    h2 {
+      color: #2e7d32;
+      font-weight: 700;
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      position: relative;
+      letter-spacing: 1.2px;
+    }
+
+    h2::after {
+      content: "";
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #2e7d32, #66bb6a);
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(46, 125, 50, 0.3);
+    }
+
+    /* 🍃 Image */
+    .policy-illustration img {
+      width: 120px;
+      display: block;
+      margin: 0 auto 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* 🪴 Paragraphs */
+    p {
+      color: #444;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .policy-details {
+      margin-top: 40px;
+      text-align: left;
+    }
+
+    .policy-details h4 {
+      color: #2e7d32;
+      font-weight: 600;
+      margin-top: 35px;
+      font-size: 1.3rem;
+    }
+
+    .policy-details ul {
+      list-style: none;
+      padding-left: 25px;
+      margin-top: 10px;
+    }
+
+    .policy-details ul li {
+      padding: 8px 0;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .policy-details ul li::before {
+      content: "•";
+      color: #43a047;
+      position: absolute;
+      left: -15px;
+      font-weight: bold;
+    }
+
+    /* 🌿 Highlight Button */
+    .highlight {
+      background: linear-gradient(90deg, #2e7d32, #66bb6a);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 10px;
+      display: inline-block;
+      font-weight: 600;
+      box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);
+      margin-top: 30px;
+      text-decoration: none;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .highlight:hover {
+      background: #1b5e20;
+      transform: translateY(-3px);
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+      section {
+        margin: 120px 20px 60px 20px;
+        padding: 35px 25px;
+      }
+      h2 { font-size: 2rem; }
+      p { font-size: 1rem; line-height: 1.7; }
+    }
+  </style>
+
+  <h2>Privacy Policy</h2>
+
+  <div class="policy-illustration">
+    <img src="https://cdn-icons-png.flaticon.com/512/2920/2920256.png" alt="privacy icon">
+  </div>
+
+  <p>
+    At <strong>Sau's Healthy Kitchen</strong>, we respect your privacy and are committed to protecting your personal data.
+    This Privacy Policy outlines how we collect, use, and safeguard your information when you use our website and services.
+  </p>
+
+  <div class="policy-details">
+    <h4>Information We Collect</h4>
+    <ul>
+      <li>Personal details like name, email, phone number, and address when you register or place orders.</li>
+      <li>Payment information necessary to process your orders securely.</li>
+      <li>Usage data such as browsing patterns, device information, and preferences to improve our services.</li>
+    </ul>
+
+    <h4>How We Use Your Information</h4>
+    <ul>
+      <li>To process orders, manage accounts, and provide customer support.</li>
+      <li>To personalize your experience and recommend products or offers.</li>
+      <li>To communicate updates, promotions, and relevant information about our services.</li>
+      <li>To maintain website security and prevent fraudulent activity.</li>
+    </ul>
+
+    <h4>Sharing Your Information</h4>
+    <p>
+      We do not sell your personal information to third parties. We may share data with trusted partners for
+      order fulfillment, delivery, and payment processing, always under strict confidentiality.
+    </p>
+
+    <h4>Managing Your Data</h4>
+    <p>
+      You can access, update, or delete your personal information by contacting us. We take reasonable steps
+      to ensure your data is accurate and secure.
+    </p>
+
+    <div style="text-align:center;">
+      <a href="/user/contact" class="highlight">Contact Us About Privacy</a>
+    </div>
+  </div>
+</section>
+</html>

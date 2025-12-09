@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>View Feedbacks | Admin</title>
+</head>
+<body>
+<section>
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">Customer Feedbacks</h2>
+
+        <div th:if="${#lists.isEmpty(feedbacks)}" class="text-center">
+            <p>No feedbacks received yet.</p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(feedbacks)}" class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Ratings</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="fb : ${feedbacks}">
+                        <td th:text="${fb.id}"></td>
+                        <td th:text="${fb.name}"></td>
+                        <td th:text="${fb.email}"></td>
+                        <td>
+                            Hygiene: <span th:text="${fb.hygiene}"></span><br>
+                            Quality: <span th:text="${fb.quality}"></span><br>
+                            Quantity: <span th:text="${fb.quantity}"></span><br>
+                            Taste: <span th:text="${fb.taste}"></span>
+                        </td>
+                        <td th:text="${fb.message}"></td>
+                        <td th:text="${#temporals.format(fb.createdAt, 'dd-MM-yyyy HH:mm')}"></td>
+                        <td>
+                            <span th:text="${fb.approved ? 'Approved' : 'Pending'}"
+                                  th:classappend="${fb.approved ? 'text-success' : 'text-warning'}"></span>
+                        </td>
+                        <td>
+                            <a th:if="${!fb.approved}" 
+                               th:href="@{'/admin/approve-feedback/' + ${fb.id}}"
+                               class="btn btn-success btn-sm">Approve</a>
+                            <a th:href="@{'/admin/delete-feedback/' + ${fb.id}}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this feedback?');">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content)">
+<head>
+  <meta charset="UTF-8">
+  <title>Sau's Healthy Kitchen</title>
+
+  <!-- Bootstrap & FontAwesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #ff4d00;
+      --secondary-color: #ff8a00;
+      --accent-color: #f6b93b;
+      --dark-bg: #2c2c2c;
+      --light-bg: #fff8f3;
+      --text-dark: #222;
+    }
+
+    body {
+      background-color: var(--light-bg);
+      font-family: 'Poppins', sans-serif;
+      padding-top: 150px; /* extra top padding for bigger logo */
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #5d4037; /* dark brown */
+      padding: 0; /* remove padding */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .navbar-brand {
+      padding: 0;
+      margin: 0;
+    }
+
+    .navbar-brand img {
+      height: 120px; /* bigger logo */
+      width: auto;
+      display: block;
+    }
+
+    .navbar-nav .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+      font-size: 1.05rem;
+      padding: 12px 18px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--primary-color) !important;
+      background-color: rgba(255, 77, 0, 0.08);
+    }
+
+    .navbar-nav .nav-link.active {
+      color: #fff !important;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 20px;
+      box-shadow: 0 3px 10px rgba(255, 77, 0, 0.4);
+      transform: scale(1.05);
+    }
+
+    .search-form {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #f4f4f4;
+      border-radius: 30px;
+      padding: 4px 10px;
+      margin-left: 20px;
+      width: 220px;
+      transition: 0.3s;
+    }
+
+    .search-form input {
+      border: none;
+      background: transparent;
+      outline: none;
+      padding: 6px 10px;
+      width: 100%;
+    }
+
+    .search-form i { color: var(--primary-color); }
+
+    .search-form:focus-within {
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255,77,0,0.2);
+      width: 260px;
+    }
+
+    .search-suggestions {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background: white;
+      border-radius: 10px;
+      width: 100%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: none;
+      z-index: 9999;
+    }
+
+    .search-suggestions div {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .search-suggestions div:hover {
+      background-color: #fff2e5;
+    }
+
+    .dropdown-menu {
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      border: none;
+    }
+
+    .dropdown-item {
+      font-weight: 500;
+      color: #333;
+    }
+
+    .dropdown-item:hover {
+      background-color: #fff2e5;
+      color: var(--primary-color);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark-bg);
+      color: #f1f1f1;
+      padding: 70px 20px 40px;
+      margin-top: 100px;
+    }
+
+    footer h3 { color: var(--accent-color); font-weight: 600; margin-bottom: 15px; }
+    footer h2 { color: var(--secondary-color); font-family: 'Playfair Display', serif; }
+
+    .footer-link {
+      color: #ddd;
+      text-decoration: none;
+      display: block;
+      padding: 6px 0;
+      transition: 0.3s;
+    }
+
+    .footer-link:hover {
+      color: var(--secondary-color);
+      transform: translateX(4px);
+    }
+
+    .social-icons a {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-right: 12px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: var(--accent-color);
+      transform: scale(1.15);
+    }
+
+    footer hr { border: 0.5px solid #333; margin: 40px 0; }
+    footer p { text-align: center; color: #aaa; }
+
+    /* Floating Buttons */
+    #whatsappBtn, #backToTop {
+      position: fixed;
+      right: 25px;
+      border: none;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      transition: all 0.3s;
+      z-index: 999;
+    }
+
+    #whatsappBtn { bottom: 90px; background-color: #25d366; width: 55px; height: 55px; font-size: 1.6rem; }
+    #whatsappBtn:hover { background-color: #1ebc5a; transform: scale(1.1); }
+
+    #backToTop { bottom: 25px; background-color: var(--primary-color); width: 45px; height: 45px; font-size: 1.2rem; display: none; }
+    #backToTop:hover { background-color: var(--secondary-color); transform: scale(1.1); }
+
+    #whatsappTooltip {
+      position: fixed;
+      bottom: 155px;
+      right: 30px;
+      background: #333;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      body { padding-top: 130px; }
+      footer div { text-align: center; }
+      .navbar-brand img { height: 90px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <img src="/img/Sau's Logo.jpeg" alt="Sau's Kitchen Logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
+        <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/products">Menu</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="categoryDropdown"
+             role="button" data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
+          <ul class="dropdown-menu" aria-labelledby="categoryDropdown">
+            <li th:each="cat : ${categories}">
+              <a class="dropdown-item" th:href="@{'/category/' + ${cat.id}}" th:text="${cat.name}"></a>
+            </li>
+          </ul>
+        </li>
+
+        <form class="search-form" action="/products" method="get">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" name="ch" placeholder="Search dishes...">
+          <div id="suggestions" class="search-suggestions"></div>
+        </form>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <th:block th:if="${user==null}">
+          <li class="nav-item"><a class="nav-link" href="/signin">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="/register">Register</a></li>
+        </th:block>
+
+        <th:block th:if="${user!=null}">
+          <li th:if="${user.role=='ROLE_USER'}" class="nav-item">
+            <a class="nav-link" href="/user/cart">
+              <i class="fa-solid fa-cart-shopping me-1"></i>Cart [ [[${countCart}]] ]
+            </a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-user me-1"></i> [[${user.name}]]
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li th:if="${user.role=='ROLE_USER'}"><a class="dropdown-item" href="/user/profile">Profile</a></li>
+              <li th:if="${user.role=='ROLE_ADMIN'}"><a class="dropdown-item" href="/admin/profile">Profile</a></li>
+              <li th:if="${user.role=='ROLE_USER'}"><a class="dropdown-item" href="/user/user-orders">My Orders</a></li>
+              <li><a class="dropdown-item" href="/logout">Logout</a></li>
+            </ul>
+          </li>
+        </th:block>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Content -->
+<div class="container px-4 px-md-5">
+  <div th:replace="${content}"></div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 50px;">
+    <div style="flex: 1 1 250px;">
+      <h2>Sau's Kitchen</h2>
+      <p class="mt-3">
+        Delivering fresh, organic & <strong>tasty</strong> 🍱 <br>
+        Healthy, tasty, and sustainable — straight from our kitchen to your doorstep.
+      </p>
+      <div class="social-icons mt-3">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <h3>Company</h3>
+      <a th:href="@{/user/about}" class="footer-link">About Us</a>
+      <a th:href="@{/user/partner}" class="footer-link">Partner with us</a>
+      <a th:href="@{/user/contact}" class="footer-link">Contact</a>
+      <a th:href="@{/user/feedback}" class="footer-link">Feedback</a>
+    </div>
+
+    <div>
+      <h3>Legal</h3>
+      <a th:href="@{/user/privacy-policy}" class="footer-link">Privacy Policy</a>
+      <a th:href="@{/user/terms}" class="footer-link">Terms & Conditions</a>
+      <a th:href="@{/user/cookie-policy}" class="footer-link">Cookie Policy</a>
+    </div>
+  </div>
+
+  <hr>
+  <p>© 2025 Sau's Healthy Kitchen. All Rights Reserved.</p>
+</footer>
+
+<!-- Floating Buttons -->
+<div id="whatsappTooltip">Chat with us on WhatsApp 🍲</div>
+<a id="whatsappBtn" href="https://wa.me/919225527650?text=Hello%20Sau's%20Healthy%20Kitchen!%20I'd%20like%20to%20know%20more%20about%20your%20menu."
+   target="_blank"><i class="fab fa-whatsapp"></i></a>
+<button id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const topBtn = document.getElementById("backToTop");
+  window.onscroll = () => { topBtn.style.display = (window.scrollY > 300) ? "block" : "none"; };
+  topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const wpBtn = document.getElementById("whatsappBtn");
+  const wpTip = document.getElementById("whatsappTooltip");
+  wpBtn.addEventListener("mouseenter", () => wpTip.style.display = "block");
+  wpBtn.addEventListener("mouseleave", () => wpTip.style.display = "none");
+
+  const navLinks = document.querySelectorAll(".nav-link");
+  navLinks.forEach(link => {
+    link.addEventListener("click", function() {
+      navLinks.forEach(l => l.classList.remove("active"));
+      this.classList.add("active");
+    });
+  });
+</script>
+
+</body>
+</html>

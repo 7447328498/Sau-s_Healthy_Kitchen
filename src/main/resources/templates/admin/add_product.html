@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Add Product</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #e8f5e9, #ffffff);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background-color: transparent;
+            border-bottom: none;
+        }
+
+        .card-header h4 {
+            font-weight: 600;
+            color: #28a745;
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.15);
+        }
+
+        .btn-primary {
+            background-color: #28a745;
+            border-color: #28a745;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .status-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 10px 15px;
+        }
+
+        .icon-title {
+            color: #28a745;
+            font-size: 35px;
+        }
+    </style>
+</head>
+
+<body>
+<section>
+    <div class="container mt-5 p-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card product-card p-4">
+                    <div class="card-header text-center">
+                        <i class="fa-solid fa-box-open icon-title mb-2"></i>
+                        <h4>Add New Product</h4>
+
+                        <th:block th:if="${session.succMsg}">
+                            <p class="text-success fw-bold mt-2">[[${session.succMsg}]]</p>
+                            <th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+                        </th:block>
+
+                        <th:block th:if="${session.errorMsg}">
+                            <p class="text-danger fw-bold mt-2">[[${session.errorMsg}]]</p>
+                            <th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+                        </th:block>
+                    </div>
+
+                    <div class="card-body">
+                        <form action="/admin/saveProduct" method="post" enctype="multipart/form-data">
+
+                            <div class="mb-3">
+                                <label>Product Title</label>
+                                <input type="text" name="title" class="form-control" placeholder="Enter product title" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Description</label>
+                                <textarea rows="3" name="description" class="form-control" placeholder="Enter product description"></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Category</label>
+                                <select name="category" class="form-control">
+                                    <option>-- Select Category --</option>
+                                    <option th:each="c:${categories}">[[${c.name}]]</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Price (₹)</label>
+                                <input type="number" name="price" class="form-control" placeholder="Enter product price" required>
+                            </div>
+
+                            <div class="mb-3 status-box">
+                                <label class="mb-2">Status</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="isActive" value="true" checked id="activeStatus">
+                                    <label class="form-check-label" for="activeStatus">Active</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="isActive" value="false" id="inactiveStatus">
+                                    <label class="form-check-label" for="inactiveStatus">Inactive</label>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label>Stock Quantity</label>
+                                    <input type="text" name="stock" class="form-control" placeholder="Enter stock quantity">
+                                </div>
+                                <div class="col">
+                                    <label>Upload Image</label>
+                                    <input type="file" name="file" class="form-control">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-2 mt-3">
+                                <i class="fa-solid fa-paper-plane me-1"></i> Submit
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

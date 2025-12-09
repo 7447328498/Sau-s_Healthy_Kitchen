@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+
+<section style="margin-top:120px;">
+    <div class="container">
+        <h2 class="text-center mb-4">Category Details</h2>
+
+        <div class="card shadow p-4">
+            <h3 th:text="${category.name}">Category Name</h3>
+
+            <p><strong>ID:</strong>
+                <span th:text="${category.id}"></span>
+            </p>
+
+            <p><strong>Active:</strong>
+                <span th:text="${category.isActive} ? 'Yes' : 'No'"></span>
+            </p>
+
+            <p><strong>Image:</strong></p>
+            <img th:src="@{'/img/category/' + ${category.imageName}}"
+                 class="img-fluid mt-2"
+                 style="max-width:250px;"
+                 alt="Category Image">
+
+            <a href="/" class="btn btn-primary mt-4">Back to Home</a>
+        </div>
+    </div>
+</section>
+</html>

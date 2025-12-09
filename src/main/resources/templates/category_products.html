@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${category.name} + ' | Sau\'s Kitchen'"></title>
+</head>
+
+<body>
+<section>
+    <div class="container mt-4">
+
+        <!-- Category Title + Description -->
+        <h2 class="text-center" th:text="${category.name}"></h2>
+        <p class="text-center text-muted" th:text="${category.description}"></p>
+
+
+        <!-- ✅ When products exist -->
+        <div class="row mt-4" th:if="${not #lists.isEmpty(products)}">
+            <div class="col-md-3 mb-4" th:each="p : ${products}">
+                <div class="card h-100 shadow-sm">
+                    <img th:src="@{'/img/product_img/' + ${p.image}}" class="card-img-top" alt="Product">
+
+                    <div class="card-body text-center">
+                        <h5 th:text="${p.title}"></h5>
+                        <p th:text="${p.description}"></p>
+
+                        <p>
+                            <b>Price:</b> ₹<span th:text="${p.discountPrice}"></span>
+                        </p>
+
+                        <a th:href="@{'/product/' + ${p.id}}" class="btn btn-success btn-sm">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ❌ When no products -->
+        <div th:if="${#lists.isEmpty(products)}" class="text-center mt-5">
+            <h5>No products found in this category.</h5>
+        </div>
+
+    </div>
+</section>
+</body>
+</html>

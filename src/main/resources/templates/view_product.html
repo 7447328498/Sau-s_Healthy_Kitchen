@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Product Details</title>
+
+    <style>
+        /* Boxy green Add-to-Cart button */
+        .btn-green-box {
+            background-color: #2E7D32;
+            border: 2px solid #1B5E20;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            display: block;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            text-decoration: none;
+            transition: 0.2s ease-in;
+        }
+
+        .btn-green-box:hover {
+            background-color: #1B5E20;
+            border-color: #1B5E20;
+            color: white;
+        }
+
+        .btn-grey {
+            background-color: #9E9E9E;
+            border: none;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            display: block;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: #2E7D32 !important;
+        }
+
+        .badge-warning {
+            background-color: #FFB300 !important;
+        }
+
+        .card-sh {
+            border-radius: 12px;
+            border: 2px solid #2E7D32;
+            box-shadow: 0px 4px 18px rgba(0,0,0,0.10);
+        }
+    </style>
+</head>
+
+<body>
+<section>
+    <div class="container card-sh" style="margin-top: 70px; margin-bottom: 100px">
+        <div class="col-md-12 p-5">
+            <div class="row">
+
+                <!-- SUCCESS MESSAGE -->
+                <th:block th:if="${session.succMsg}">
+                    <p class="text-success alert alert-success text-center" role="alert">
+                        [[${session.succMsg}]]
+                    </p>
+                    <th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+                </th:block>
+
+                <!-- ERROR MESSAGE -->
+                <th:block th:if="${session.errorMsg}">
+                    <p class="text-danger text-center alert alert-danger">
+                        [[${session.errorMsg}]]
+                    </p>
+                    <th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+                </th:block>
+
+                <!-- PRODUCT IMAGE -->
+                <div class="col-md-6 text-end">
+                    <img th:src="@{'/img/product_img/' + ${product.image}}"
+                         alt="Product image"
+                         width="330px"
+                         height="400px">
+                </div>
+
+                <!-- PRODUCT DETAILS -->
+                <div class="col-md-6">
+                    <p class="fs-3">[[${product.title}]]</p>
+
+                    <p>
+                        <span class="fw-bold">Description: </span><br>
+                        [[${product.description}]]
+                    </p>
+
+                    <p>
+                        <span class="fw-bold">Product Details:</span><br>
+                        Status:
+                        <th:block th:if="${product.stock > 0}">
+                            <span class="badge badge-success">Available</span>
+                        </th:block>
+                        <th:block th:unless="${product.stock > 0}">
+                            <span class="badge badge-warning">Out of stock</span>
+                        </th:block>
+                    </p>
+
+                    <p class="fs-5 fw-bold">
+                        Price:&nbsp;&nbsp;&nbsp;&nbsp;
+                        <i class="fas fa-rupee-sign"></i> [[${product.discountPrice}]]
+                    </p>
+
+                    <!-- ADD TO CART BUTTON -->
+                    <th:block th:if="${product.stock > 0}">
+                        <th:block th:if="${user == null}">
+                            <a href="/signin" class="btn-green-box">Add To Cart</a>
+                        </th:block>
+
+                        <th:block th:unless="${user == null}">
+                            <a th:href="@{'/user/addCart?pid=' + ${product.id} + '&uid=' + ${user.id}}"
+                               class="btn-green-box">Add To Cart</a>
+                        </th:block>
+                    </th:block>
+
+                    <th:block th:unless="${product.stock > 0}">
+                        <a href="#" class="btn-grey">Out of Stock</a>
+                    </th:block>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

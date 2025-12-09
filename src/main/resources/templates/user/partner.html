@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+
+<section>
+  <style>
+    body {
+      background: linear-gradient(135deg, #f6fff8, #eaffea, #f9fff6);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      margin: 0;
+      padding-top: 120px;
+    }
+
+    section {
+      background: #fff;
+      padding: 70px 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      max-width: 1000px;
+      margin: 60px auto 100px auto;
+      text-align: center;
+      transition: 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    section:hover {
+      transform: scale(1.01);
+      box-shadow: 0 14px 40px rgba(0, 128, 0, 0.15);
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #2e7d32;
+      margin-bottom: 20px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 110px;
+      height: 4px;
+      background: linear-gradient(90deg, #2e7d32, #66bb6a);
+      margin: 12px auto 0;
+      border-radius: 6px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { opacity: 0.7; width: 80px; }
+      to { opacity: 1; width: 120px; }
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #444;
+      margin: 20px 0;
+    }
+
+    b {
+      color: #2e7d32;
+    }
+
+    .email-box {
+      background: linear-gradient(90deg, #2e7d32, #66bb6a);
+      color: white;
+      padding: 14px 35px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-top: 30px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: 0.3s ease;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);
+    }
+
+    .email-box:hover {
+      background: #1b5e20;
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(27, 94, 32, 0.4);
+    }
+
+    .why-partner {
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    .why-partner h3 {
+      color: #2e7d32;
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .feature-card {
+      background: #f9fff9;
+      border: 1px solid #d6edd6;
+      border-radius: 15px;
+      padding: 25px 20px;
+      width: 260px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      background: #e8f5e9;
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(46, 125, 50, 0.15);
+    }
+
+    .feature-card h4 {
+      color: #2e7d32;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .btn-join {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 14px 40px;
+      background: #43a047;
+      color: #fff;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: 0.3s ease;
+      box-shadow: 0 6px 15px rgba(67, 160, 71, 0.3);
+    }
+
+    .btn-join:hover {
+      background: #2e7d32;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(46, 125, 50, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 45px 25px;
+        margin: 60px 20px 100px 20px;
+      }
+
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .email-box {
+        padding: 12px 25px;
+        font-size: 1rem;
+      }
+
+      .btn-join {
+        padding: 12px 30px;
+        font-size: 1rem;
+      }
+    }
+
+    /* Map styling */
+    .map {
+      margin-top: 40px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 450px;
+      border: 0;
+    }
+  </style>
+
+  <h2>Partner With Us</h2>
+  <p>
+    Own a cafe, restaurant, or healthy food brand?<br>
+    Partner with <b>Sau's Healthy Kitchen</b> to bring wholesome, delicious meals to more people across your region.
+  </p>
+
+  <div class="email-box">📧 saushealthykitchen@gmail.com</div>
+
+  <div class="why-partner">
+    <h3>Why Partner With Sau's Healthy Kitchen?</h3>
+    <div class="features">
+      <div class="feature-card">
+        <h4>🥗 Healthy Meals</h4>
+        <p>We deliver fresh, organic, and nutritious meals prepared with love and care.</p>
+      </div>
+      <div class="feature-card">
+        <h4>🤝 Trusted Collaboration</h4>
+        <p>Build a long-term, transparent partnership with a growing healthy kitchen brand.</p>
+      </div>
+      <div class="feature-card">
+        <h4>🚀 Expand Reach</h4>
+        <p>Bring wholesome food to more customers through our strong local and online network.</p>
+      </div>
+    </div>
+
+    <a href="mailto:saushealthykitchen@gmail.com" class="btn-join">
+      Join the Sau's Network
+    </a>
+  </div>
+
+  <div class="map mt-4">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3775.276732138952!2d75.68920357481005!3d18.23345258284353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc4b3f8ad9c6c71%3A0x9f5d3c0561dc47b!2sSau’s%20Healthy%20Kitchen!5e0!3m2!1sen!2sin!4v1730424891260!5m2!1sen!2sin"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+
+<section>
+
+  <style>
+    /* 🌿 Sau’s  Kitchen - Unified Green Theme */
+    section {
+      max-width: 950px;
+      margin: 80px auto;
+      padding: 60px 45px;
+      background: #ffffff;
+      border-radius: 25px;
+      border: 1px solid #c8e6c9;
+      box-shadow: 0 8px 25px rgba(76, 175, 80, 0.15);
+      font-family: 'Poppins', sans-serif;
+      color: #2e7d32;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    body {
+      background: #f7f9f4; /* same soft green-cream background */
+      margin: 0;
+      padding-top: 100px;
+    }
+
+    /* Floating soft glow like Contact page */
+    section::before,
+    section::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(129, 199, 132, 0.25);
+      filter: blur(55px);
+      z-index: 0;
+      animation: float 7s ease-in-out infinite alternate;
+    }
+
+    section::before {
+      top: 60px;
+      left: -70px;
+    }
+
+    section::after {
+      bottom: 120px;
+      right: -80px;
+      background: rgba(165, 214, 167, 0.25);
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(25px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      color: #2e7d32;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h2::after {
+      content: "";
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #81c784, #4caf50);
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 3px;
+    }
+
+    h4 {
+      color: #388e3c;
+      font-size: 1.25rem;
+      margin-top: 35px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      z-index: 1;
+      position: relative;
+    }
+
+    p {
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: #333;
+      text-align: justify;
+      margin-bottom: 18px;
+      z-index: 1;
+      position: relative;
+    }
+
+    b {
+      color: #2e7d32;
+    }
+
+    a {
+      color: #388e3c;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      color: #1b5e20;
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-weight: 600;
+      color: #2e7d32;
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .last-updated {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #777;
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hover & Transition */
+    section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(56, 142, 60, 0.18);
+      transition: all 0.4s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      section {
+        margin: 40px 20px;
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 1.9rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+
+  <h2>Terms & Conditions</h2>
+
+  <p>
+    Welcome to <b>Sau’s  Kitchen</b>! By accessing or using our website and services,
+    you agree to comply with these Terms & Conditions. Please review them carefully before
+    placing any orders.
+  </p>
+
+  <h4>1. Ordering & Payment</h4>
+  <p>
+    All orders are accepted subject to availability and confirmation.
+    Prices shown at checkout are final. Payment must be made through secure and approved methods
+    listed on our platform.
+  </p>
+
+  <h4>2. Pricing & Offers</h4>
+  <p>
+    Prices may vary based on ingredient availability or seasonal changes.
+    <b>Sau’s Healthy Kitchen</b> reserves the right to modify pricing, discounts, or offers
+    without prior notice.
+  </p>
+
+  <h4>3. Delivery & Pickup</h4>
+  <p>
+    We strive for prompt and fresh deliveries. However, delays may occur due to traffic,
+    weather, or other unforeseen factors. Pickup timings are communicated clearly during checkout.
+  </p>
+
+  <h4>4. Refunds & Cancellations</h4>
+  <p>
+    Orders cannot be canceled once preparation begins. Refunds are processed only in cases
+    of incorrect, missing, or damaged items upon verification. For assistance, contact us at
+    <a href="mailto:shrinikaorganics@gmail.com">shrinikaorganics@gmail.com</a>.
+  </p>
+
+  <h4>5. User Responsibilities</h4>
+  <p>
+    You agree to provide accurate information and refrain from any fraudulent or abusive
+    activity. Violations may result in account suspension or legal action.
+  </p>
+
+  <h4>6. Food Allergies & Health Disclaimer</h4>
+  <p>
+    While we maintain high hygiene standards, our food may contain traces of nuts, dairy,
+    or gluten. Customers are responsible for disclosing any allergies when ordering.
+  </p>
+
+  <h4>7. Intellectual Property</h4>
+  <p>
+    All content, including text, logos, images, and designs, belongs to
+    <b>Sau’s Healthy Kitchen</b>. Reproduction, distribution, or use without permission
+    is strictly prohibited.
+  </p>
+
+  <h4>8. Limitation of Liability</h4>
+  <p>
+    We are not liable for damages or losses resulting from misuse or inability to use our
+    services. Use of this platform is solely at your own risk.
+  </p>
+
+  <h4>9. Governing Law</h4>
+  <p>
+    These terms are governed by the laws of India. Any disputes arising shall be subject to
+    the jurisdiction of courts located in Maharashtra.
+  </p>
+
+  <h4>10. Changes to Terms</h4>
+  <p>
+    <b>Sau’s  Kitchen</b> may update these Terms & Conditions periodically.
+    Continued use of our services indicates acceptance of any revisions.
+  </p>
+
+  <h4>11. Contact Us</h4>
+  <p>
+    Have a question or concern? We’re here to help! Reach out to us at
+    <a href="mailto:shrinikaorganics@gmail.com">shrinikaorganics@gmail.com</a> for
+    prompt assistance.
+  </p>
+
+  <p class="footer-note">
+    Thank you for trusting <b>Sau’s  Kitchen</b> — where every meal is made with love,
+    purity, and care for your health.
+  </p>
+
+  <p class="last-updated">Last updated on: November 1, 2025</p>
+
+</section>
+</html>

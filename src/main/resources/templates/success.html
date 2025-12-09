@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Successful</title>
+    <style>
+        body { font-family:"Poppins", sans-serif; background:#f8fff8; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; color:#2c662d; }
+        .box { text-align:center; border:2px solid #2c662d; padding:40px 50px; border-radius:10px; background:#e0f7e0; }
+        h1 { margin-bottom:20px; }
+        p { margin-bottom:15px; }
+        a { text-decoration:none; color:white; background:#2c662d; padding:10px 20px; border-radius:5px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🎉 Order Successful!</h1>
+        <p th:text="'Order ID: ' + ${orderId}"></p>
+        <p th:text="'Payment ID: ' + ${paymentId}"></p>
+        <a th:href="@{/}">Go to Home</a>
+    </div>
+</body>
+</html>

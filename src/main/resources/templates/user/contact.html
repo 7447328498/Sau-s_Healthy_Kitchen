@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Sau's Healthy Kitchen</title>
+  <meta name="description" content="Get in touch with Sau's Healthy Kitchen. Visit our locations, contact us for catering or feedback, and meet our founders who craft every meal with love.">
+</head>
+
+<body>
+<section class="container text-center">
+
+  <style>
+    /* === General Styling === */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f7f9f4; 
+      color: #333;
+      margin: 0;
+      padding: 0;
+      padding-top: 100px;
+    }
+
+    section {
+      text-align: center;
+      padding: 80px 20px;
+      max-width: 1000px;
+      margin: 40px auto;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #2e7d32; 
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin: 10px 0;
+      color: #444;
+    }
+
+    /* === Contact Info Cards === */
+    .contact-info {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #81c784, #4caf50);
+      color: white;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(76, 175, 80, 0.3);
+      width: 280px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 25px rgba(56, 142, 60, 0.4);
+    }
+
+    .contact-card i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-details {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .contact-details a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .contact-details a:hover {
+      text-decoration: underline;
+    }
+
+    /* === Founders Section === */
+    .founders {
+      margin: 60px 0;
+    }
+
+    .founders h3 {
+      color: #388e3c;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    .founder-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .founder {
+      text-align: center;
+      width: 250px;
+      background: linear-gradient(145deg, #f9fcf8, #eef6ea);
+      border: 1px solid #c8e6c9;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .founder:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(76, 175, 80, 0.25);
+    }
+
+    .founder img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #66bb6a;
+      margin-bottom: 15px;
+    }
+
+    .founder h4 {
+      color: #2e7d32;
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+    }
+
+    .founder span {
+      color: #777;
+      font-size: 0.95rem;
+    }
+
+    /* === Map Section === */
+    .map {
+      margin-top: 50px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+    }
+
+    .rating {
+      font-size: 1rem;
+      color: #fbc02d;
+      margin-top: 10px;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 768px) {
+      section {
+        padding: 50px 15px;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .contact-card, .founder {
+        width: 100%;
+      }
+      body {
+        padding-top: 120px;
+      }
+    }
+  </style>
+
+  <!-- === Page Content === -->
+  <h2>Contact Us</h2>
+  <p>We’d love to hear from you! Whether it’s feedback, catering orders, or business inquiries — we’re always here for you 🍽️</p>
+
+  <div class="contact-info">
+    <!-- Location 1 -->
+    <div class="contact-card">
+      <i class="fa-solid fa-location-dot"></i>
+      <div class="contact-details">📍 Sau's Kitchen, Dhankawadi, Pune, Maharashtra</div>
+    </div>
+
+    <!-- Location 2 -->
+    <div class="contact-card">
+      <i class="fa-solid fa-location-dot"></i>
+      <div class="contact-details">📍 Bungalow No.31, Shri Girinagar Co-operative Society, Dhankawadi, Pune, Maharashtra 411043</div>
+    </div>
+
+    <!-- Phone -->
+    <div class="contact-card">
+      <i class="fa-solid fa-phone"></i>
+      <div class="contact-details">
+        📞 <a href="tel:+919225527650">+91 9225527650</a>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="contact-card">
+      <i class="fa-solid fa-envelope"></i>
+      <div class="contact-details">
+        ✉️ <a href="mailto:sauskitchen123@gmail.com">sauskitchen123@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- === Founders Section === -->
+  <div class="founders">
+    <h3>Meet Our Founders</h3>
+    <div class="founder-container">
+      <div class="founder">
+        <h4>Umesh Nagawade</h4>
+        <span>Founder & Head Chef</span>
+        <p>Passionate about healthy living, Umesh brings traditional recipes and organic ingredients together for mindful eating.</p>
+      </div>
+
+      <div class="founder">
+        <h4>Sonali Nagawade</h4>
+        <span>Co-Founder & Operations Head</span>
+        <p>With a vision to promote sustainability, Sonali ensures every dish from Sau’s Kitchen is eco-friendly and made with care.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- === Maps === -->
+ 
+
+  <!-- Map for Location 2 -->
+  <div class="map mt-4">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.0000000000005!2d73.87700000000001!3d18.512000000000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c00000000001%3A0x1234567890abcdef!2sBungalow%20No.31%2C%20Shri%20Girinagar%20Cooperative%20Society%2C%20Dhankawadi%2C%20Pune%2C%20Maharashtra%20411043!5e0!3m2!1sen!2sin!4v1730424891261!5m2!1sen!2sin"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <!-- === Footer / Rating === -->
+  <div class="text-center mt-4">
+    <h4 style="color:#2e7d32;">Sau's Kitchen (सौ'स किचन)</h4>
+    <div class="rating">⭐ 4.4 (8 reviews)</div>
+    <p class="mt-2" style="color:#388e3c;">Fresh. Organic. Homemade with Love 💚</p>
+  </div>
+
+</section>
+</body>
+</html>

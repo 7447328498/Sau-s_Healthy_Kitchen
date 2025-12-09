@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Online Payment | Sau's Healthy Kitchen</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<h2>Processing Payment...</h2>
+
+<script th:inline="javascript">
+    var options = {
+        "key": [[${razorpayKeyId}]],
+        "amount": [[${amount}]] * 100,
+        "currency": "INR",
+        "name": "Sau's Kitchen",
+        "description": "Delicious Healthy Food",
+        "order_id": [[${orderId}]],
+        "handler": function (response) {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/payment/success';
+
+            const paymentId = document.createElement('input');
+            paymentId.name = 'razorpay_payment_id';
+            paymentId.value = response.razorpay_payment_id;
+            form.appendChild(paymentId);
+
+            const orderId = document.createElement('input');
+            orderId.name = 'razorpay_order_id';
+            orderId.value = response.razorpay_order_id;
+            form.appendChild(orderId);
+
+            const signature = document.createElement('input');
+            signature.name = 'razorpay_signature';
+            signature.value = response.razorpay_signature;
+            form.appendChild(signature);
+
+            document.body.appendChild(form);
+            form.submit();
+        },
+        "theme": {
+            "color": "#6a1b9a"
+        }
+    };
+    var rzp = new Razorpay(options);
+    rzp.open();
+</script>
+</body>
+</html>

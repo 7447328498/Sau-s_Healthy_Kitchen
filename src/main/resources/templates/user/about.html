@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+
+<section>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom right, #f3fff5, #ffffff);
+      color: #333;
+      animation: fadeIn 1s ease-in-out;
+      padding-top: 120px; /* ✅ Navbar spacing */
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      width: 100%;
+      max-width: 1200px;
+      margin: 60px auto 100px auto; /* ✅ Space for footer */
+      padding: 20px;
+    }
+
+    .about-container {
+      background: #fff;
+      padding: 60px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(46, 125, 50, 0.08);
+      text-align: center;
+    }
+
+    .about-container h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #2e7d32; /* 🌿 Green tone */
+      margin-bottom: 20px;
+      text-transform: capitalize;
+    }
+
+    .highlight {
+      color: #388e3c; /* Medium green accent */
+      font-weight: 700;
+    }
+
+    .about-container p {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: #555;
+      margin-bottom: 40px;
+      text-align: justify;
+    }
+
+    .mentor-section {
+      background: #f3fff5;
+      border: 1px solid #a5d6a7;
+      border-radius: 15px;
+      padding: 40px;
+      margin-bottom: 60px;
+      text-align: left;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    }
+
+    .mentor-section h2 {
+      color: #1b5e20;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .mentor-section p {
+      font-size: 1.05rem;
+      color: #444;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .team-section {
+      text-align: center;
+    }
+
+    .team-section h2 {
+      color: #1b5e20;
+      font-weight: 600;
+      margin-bottom: 40px;
+      font-size: 2rem;
+    }
+
+    .team-members {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .team-member {
+      background-color: #f9fff9;
+      border: 1px solid #c8e6c9;
+      border-radius: 15px;
+      width: 250px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(46,125,50,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .team-member:hover {
+      transform: translateY(-8px);
+      background: #e8f5e9;
+      box-shadow: 0 8px 20px rgba(46,125,50,0.15);
+    }
+
+    .team-member h3 {
+      color: #2e7d32;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .team-member p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        margin-top: 40px;
+      }
+
+      .about-container {
+        padding: 30px;
+      }
+
+      .about-container h1 {
+        font-size: 2.2rem;
+      }
+
+      .team-members {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+
+  <div class="about-container">
+    <h1>About <span class="highlight">Sau's Healthy Kitchen</span></h1>
+    <p>
+      At <strong>Sau’s Healthy Kitchen</strong>, we believe that good food is the foundation of a healthy and happy life. 
+      Our goal is to bring back the forgotten power of <strong>millets</strong> and other traditional Indian grains that once nourished our ancestors. 
+      Every meal we prepare is made with care, using natural, chemical-free, and locally sourced ingredients that combine 
+      <strong>health, taste, and tradition</strong>.
+    </p>
+    <p>
+      We aim to make healthy eating simple and enjoyable for everyone. By using organic millets and grains, 
+      we create meals that are rich in nutrients, easy to digest, and kind to the planet. Our mission is to help people 
+      rediscover the joy of eating wholesome food while supporting local farmers and sustainable agriculture.
+    </p>
+    <p>
+      Our kitchen is not just about serving food — it’s about creating a movement toward mindful eating and conscious living. 
+      We believe that every small choice, like choosing a millet-based meal, can make a big difference in improving health 
+      and protecting the environment.
+    </p>
+
+    <!-- ✅ Updated Mentor Section -->
+    <div class="mentor-section">
+      <h2>Our Mentor – Mr. Ankushrao Motiram Nagawade (Aba Nagwade)</h2>
+      <p>
+        Mr. Ankushrao Motiram Nagawade, also known as <strong>Aba Nagwade</strong>, is the organization’s mentor. 
+        He was born in <strong>1949</strong> in <strong>Babhulsar, Taluka Shirur, District Pune</strong>, into a farmer family.
+      </p>
+      <p>
+        Aaba's interest in the agricultural sector led him to earn his <strong>B.Sc. Agriculture</strong> degree 
+        from the Agricultural College in <strong>Shivajinagar, Pune</strong> in <strong>1972</strong>.
+      </p>
+      <p>
+        He began his career in the <strong>Maharashtra State Government Agriculture Department</strong> as an 
+        <strong>Agricultural Officer</strong> in <strong>1974</strong> and served with dedication for <strong>35 years</strong>. 
+        After retiring in <strong>2007</strong>, he continued to guide and inspire farmers in 
+        <strong>Babhulsar Budruk</strong> and nearby villages of <strong>Panchkroshi</strong>.
+      </p>
+      <p>
+        Aaba’s mentoring and practical demonstrations have inspired a new generation of farmers to adopt 
+        <strong>organic methods</strong> and <strong>self-reliant agriculture</strong>, contributing to regional awareness 
+        and adoption of sustainable farming practices. He is deeply respected for his technical expertise, 
+        commitment, and values-driven leadership in <strong>Maharashtra’s organic farming community</strong>.
+      </p>
+    </div>
+
+    <div class="team-section">
+      <h2>Meet Our Team</h2>
+      <div class="team-members">
+        <div class="team-member">
+          <h3>Umesh Nagawade</h3>
+          <p>Founder</p>
+        </div>
+        <div class="team-member">
+          <h3>Sonali Nagawade</h3>
+          <p>Operations Manager & Head Chef</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu - Sau's Healthy Kitchen</title>
+
+  <!-- Bootstrap + FontAwesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d9b6b1b0.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      background-color: #fffaf5;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* 🔍 Search Bar */
+    .search-box {
+      background: linear-gradient(90deg, #e63946, #f77f00);
+      padding: 50px 20px;
+      border-radius: 0 0 40px 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .search-box input {
+      border-radius: 30px 0 0 30px;
+      padding: 14px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-box button {
+      border-radius: 0 30px 30px 0;
+      background-color: #fff;
+      color: #e63946;
+      font-weight: 600;
+      border: none;
+      padding: 0 25px;
+      transition: 0.3s;
+    }
+
+    .search-box button:hover {
+      background-color: #e63946;
+      color: #fff;
+    }
+
+    /* 🍲 Menu Cards */
+    .menu-section {
+      padding: 60px 0;
+    }
+
+    .menu-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #fff;
+      transition: all 0.4s ease;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .menu-card img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+      border-bottom: 3px solid #f77f00;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-body h5 {
+      font-weight: 600;
+      color: #e63946;
+      font-size: 1.1rem;
+    }
+
+    .price-text {
+      margin: 10px 0;
+      font-size: 1rem;
+    }
+
+    .price-text span.text-decoration-line-through {
+      color: #999;
+      margin-left: 5px;
+    }
+
+    .price-text .text-success {
+      font-size: 0.9rem;
+      margin-left: 8px;
+    }
+
+    .btn-view {
+      background-color: #f77f00;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 30px;
+      padding: 8px 20px;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-view:hover {
+      background-color: #e63946;
+    }
+
+    /* 🧭 Pagination */
+    .pagination {
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .pagination .page-link {
+      color: #e63946;
+      border-radius: 50%;
+      font-weight: 500;
+    }
+
+    .pagination .active .page-link {
+      background-color: #e63946;
+      border: none;
+      color: #fff;
+    }
+
+    /* 🧁 Footer */
+    footer {
+      margin-top: 50px;
+      background-color: #222;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+      border-top: 5px solid #f77f00;
+    }
+
+    footer span {
+      color: #f77f00;
+      font-weight: 600;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+      .search-box {
+        padding: 30px 15px;
+      }
+      .menu-card img {
+        height: 180px;
+      }
+      .card-body h5 {
+        font-size: 1rem;
+      }
+      .btn-view {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<section class="menu-section">
+
+  <!-- 🔍 Search Bar -->
+  <div class="container-fluid search-box">
+    <div class="row">
+      <div class="col-md-8 offset-md-2">
+        <form action="/products" method="get">
+          <div class="input-group shadow">
+            <input type="text" class="form-control" name="ch" placeholder="Search menu...">
+            <button class="btn">
+              <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🥘 Menu Section -->
+  <div class="container mt-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-danger">Our Delicious Menu</h2>
+      <p class="text-secondary">Healthy, homemade & full of flavor ❤️</p>
+      <hr class="w-25 mx-auto" style="border: 2px solid #f77f00;">
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- ✅ Show products if available -->
+      <th:block th:if="${productsSize > 0}">
+        <div class="col-md-3 col-sm-6" th:each="p : ${products}">
+          <div class="card menu-card h-100">
+            <img th:src="@{'/img/product_img/' + ${p.image}}" alt="Product">
+            <div class="card-body text-center">
+              <h5 class="card-title">[[${p.title}]]</h5>
+
+              <!-- ✅ Safe Price Display -->
+              <p class="price-text">
+                <span th:if="${p.discountPrice != null}">
+                  ₹[[${p.discountPrice}]]
+                  <span class="text-decoration-line-through">₹[[${p.price}]]</span>
+                  <span th:if="${p.discount != null}" class="text-success">
+                    [[${p.discount}]]% off
+                  </span>
+                </span>
+                <span th:unless="${p.discountPrice != null}">
+                  ₹[[${p.price}]]
+                </span>
+              </p>
+
+              <!-- ✅ View Details -->
+              <a th:if="${p.id != null}" th:href="@{'/product/' + ${p.id}}" class="btn btn-view mt-2">View Details</a>
+              <a th:unless="${p.id != null}" href="#" class="btn btn-secondary mt-2 disabled">View Details</a>
+            </div>
+          </div>
+        </div>
+      </th:block>
+
+      <!-- ❌ If no products -->
+      <th:block th:unless="${productsSize > 0}">
+        <p class="fs-4 text-center mt-4 text-danger">Menu not available</p>
+      </th:block>
+    </div>
+
+    <!-- 📄 Pagination -->
+    <div class="row align-items-center mt-4">
+      <div class="col-md-4 fs-6 fw-semibold text-secondary">
+        Total Menu : [[${totalElements}]]
+      </div>
+      <div class="col-md-8 text-end">
+        <th:block th:if="${productsSize > 0}">
+          <nav aria-label="Page navigation example">
+            <ul class="pagination justify-content-end mb-0">
+              <li class="page-item" th:classappend="${isFirst} ? 'disabled':''">
+                <a class="page-link" th:href="@{'/products?pageNo=' + ${pageNo - 1}}" aria-label="Previous">
+                  <span aria-hidden="true">&laquo;</span>
+                </a>
+              </li>
+
+              <li th:each="i : ${#numbers.sequence(1, totalPages)}"
+                  class="page-item" th:classappend="${pageNo + 1 == i} ? 'active' : ''">
+                <a class="page-link" th:href="@{'/products?pageNo=' + ${i - 1}}">[[${i}]]</a>
+              </li>
+
+              <li class="page-item" th:classappend="${isLast} ? 'disabled':''">
+                <a class="page-link" th:href="@{'/products?pageNo=' + ${pageNo + 1}}" aria-label="Next">
+                  <span aria-hidden="true">&raquo;</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </th:block>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

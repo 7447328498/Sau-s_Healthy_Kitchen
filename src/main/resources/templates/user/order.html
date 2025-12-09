@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sau's Healthy Kitchen - Checkout</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        body { font-family: "Poppins", sans-serif; background-color: #fff8f2; margin:0; padding:0; }
+        .container { max-width:600px; margin:40px auto; background:white; padding:25px 30px; border-radius:15px; box-shadow:0 2px 12px rgba(0,0,0,0.1); }
+        h2 { text-align:center; color:#ff6f00; }
+        label { font-weight:500; display:block; margin-top:12px; }
+        input { width:100%; padding:8px; border-radius:8px; border:1px solid #ccc; margin-top:4px; }
+        .btn { display:block; width:100%; background:#ff6f00; color:white; font-weight:600; border:none; padding:12px; border-radius:8px; margin-top:20px; cursor:pointer; transition:0.2s ease; }
+        .btn:hover { background:#e65c00; }
+        .summary { background:#fff4e6; padding:15px; border-radius:10px; margin-top:15px; }
+        footer { text-align:center; color:#999; font-size:14px; margin-top:25px; }
+        .loader { display:none; margin:10px auto; border:4px solid #f3f3f3; border-top:4px solid #ff6f00; border-radius:50%; width:28px; height:28px; animation:spin 1s linear infinite; }
+        @keyframes spin { 100% { transform:rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Billing Address</h2>
+
+    <form id="checkoutForm">
+        <label>Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your name" required>
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label>Mobile Number</label>
+        <input type="text" id="mobileNo" placeholder="Enter mobile number" required>
+
+        <label>Address</label>
+        <input type="text" id="address" placeholder="Enter full address" required>
+
+        <label>Pincode</label>
+        <input type="text" id="pincode" placeholder="Enter pincode" required>
+
+        <div class="summary">
+            <p><strong>Subtotal:</strong> ₹<span id="subtotal" th:text="${orderPrice}">0.0</span></p>
+            <p><strong>Packaging charge:</strong> ₹20</p>
+
+            <!-- ⭐ UPDATED TOTAL VALUE -->
+            <p><strong>Total:</strong> ₹<span id="total" th:text="${totalOrderPrice}">0.0</span></p>
+        </div>
+
+        <!-- ⭐ TOTAL CALCULATED VALUE IS SET HERE -->
+        <input type="hidden" id="totalAmount" th:value="${totalOrderPrice}">
+
+        <div class="payment-options" style="margin-top:15px;">
+            <label><input type="radio" name="paymentType" value="COD"> Cash on Delivery</label><br>
+            <label><input type="radio" name="paymentType" value="Online Payment"> Online Payment</label>
+        </div>
+
+        <div class="loader" id="loader"></div>
+        <button type="button" id="placeOrderBtn" class="btn">Place Order</button>
+    </form>
+</div>
+
+<footer>© 2025 Sau's Kitchen. All Rights Reserved.</footer>
+
+<script th:inline="javascript">
+
+// ⭐⭐⭐ AUTO CALCULATE TOTAL (Subtotal + 20) ⭐⭐⭐
+(function() {
+    const subtotal = parseFloat(document.getElementById("subtotal").innerText) || 0;
+    const total = subtotal + 20;
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("totalAmount").value = total;
+})();
+// ⭐⭐⭐ END ⭐⭐⭐
+
+
+document.getElementById("placeOrderBtn").addEventListener("click", async function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const contact = document.getElementById("mobileNo").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const pincode = document.getElementById("pincode").value.trim();
+    const amount = document.getElementById("totalAmount").value;
+    const loader = document.getElementById("loader");
+    const paymentType = document.querySelector('input[name="paymentType"]:checked');
+
+    if (!name || !email || !contact || !address || !pincode) {
+        alert("⚠️ Please fill all required fields!");
+        return;
+    }
+    if (!paymentType) {
+        alert("⚠️ Please select a payment method!");
+        return;
+    }
+
+    loader.style.display = "block";
+
+    try {
+        if (paymentType.value === "COD") {
+            const formData = new URLSearchParams({ name, email, address, contact, pincode, amount });
+            const response = await fetch("/payment/cod/confirm", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: formData
+            });
+
+            const data = await response.json();
+            loader.style.display = "none";
+
+            if (data.status === "success" && data.redirectUrl) {
+                window.location.href = data.redirectUrl;
+            } else {
+                alert("✅ COD Order placed successfully!");
+            }
+
+        } else {
+            const razorpayKey = /*[[${razorpayKey}]]*/ "rzp_test_RZb0chQM95A0Dw";
+            const prepareRes = await fetch("/payment/prepare-order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, address, contact, pincode, amount })
+            });
+            const data = await prepareRes.json();
+            loader.style.display = "none";
+
+            const options = {
+                key: razorpayKey,
+                amount: data.amount,
+                currency: data.currency,
+                name: "Sau's Kitchen",
+                description: "Order Payment",
+                order_id: data.razorpayOrderId,
+                prefill: { name, email, contact },
+                handler: async function (response) {
+                    await fetch("/payment/online/confirm", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            payment_id: response.razorpay_payment_id,
+                            order_id: response.razorpay_order_id,
+                            dbOrderId: data.dbOrderId,
+                            email: email
+                        })
+                    });
+                    window.location.href = `/payment/success?paymentId=${response.razorpay_payment_id}&dbOrderId=${data.dbOrderId}`;
+                },
+                theme: { color: "#ff6f00" }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.open();
+        }
+    } catch (err) {
+        loader.style.display = "none";
+        console.error(err);
+        alert("❌ Something went wrong. Please try again.");
+    }
+});
+</script>
+</body>
+</html>

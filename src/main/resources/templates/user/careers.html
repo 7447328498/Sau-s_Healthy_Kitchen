@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Sau's Healthy Kitchen</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f6fff8, #f0fff0);
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    section {
+      margin: 80px auto;
+      text-align: center;
+      padding: 60px 20px;
+      background-color: #ffffff;
+      max-width: 950px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 128, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 128, 0, 0.15);
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      color: #2e7d32;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 90px;
+      height: 4px;
+      background: #43a047;
+      margin: 10px auto 0;
+      border-radius: 3px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin: 15px 0;
+      color: #555;
+    }
+
+    .highlight {
+      color: #388e3c;
+      font-weight: 600;
+    }
+
+    .career-image {
+      width: 100%;
+      max-width: 700px;
+      margin-top: 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0, 128, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .career-image:hover {
+      transform: scale(1.02);
+    }
+
+    .join-section {
+      background-color: #e8f5e9;
+      padding: 40px;
+      border-radius: 15px;
+      margin-top: 50px;
+      text-align: left;
+      box-shadow: inset 0 0 10px rgba(76, 175, 80, 0.1);
+    }
+
+    .join-section h3 {
+      color: #2e7d32;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .join-section ul {
+      list-style-type: "🥗 ";
+      padding-left: 25px;
+    }
+
+    .join-section li {
+      margin: 8px 0;
+      font-size: 1.05rem;
+      color: #444;
+    }
+
+    .email {
+      background-color: #43a047;
+      color: white;
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 25px;
+      margin-top: 25px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 5px 15px rgba(67, 160, 71, 0.3);
+    }
+
+    .email:hover {
+      background-color: #2e7d32;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 40px 20px;
+        margin: 50px 15px;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+
+      .join-section {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section>
+    <h2>Join Our Team</h2>
+    <p>
+      At <span class="highlight">Sau's Healthy Kitchen</span>, we believe that great food comes from great people.  
+      If you’re passionate about healthy eating, creativity, and spreading happiness through food — we’d love to welcome you to our family!
+    </p>
+
+    <img src="https://images.unsplash.com/photo-1521302080378-026db1c90e48"
+         alt="Join Our Team" class="career-image">
+
+    <div class="join-section">
+      <h3>We’re Looking For:</h3>
+      <ul>
+        <li>Experienced chefs who bring creativity and love to every dish.</li>
+        <li>Energetic delivery partners ensuring every meal reaches fresh and on time.</li>
+        <li>Marketing enthusiasts to help us promote our healthy mission.</li>
+        <li>Operations and management professionals to grow our vibrant brand.</li>
+      </ul>
+
+      <p>
+        📧 Send your resume or queries to  
+        <a href="mailto:shrinikaorganics@gmail.com" class="email">sauskitchen123@gmail.com</a>
+      </p>
+    </div>
+  </section>
+</body>
+</html>
